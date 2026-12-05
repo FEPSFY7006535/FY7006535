@@ -46,21 +46,6 @@
     window.onload = getLastUpdatedTime;
 </script>
 
-<script>
-  function totalwordcount() {
-    //Get all text in BODY tag
-    const allText = document.body.innerText;
-
-    //Removing spaces and count the words
-    const words = allText.trim().split(/\s+/);
-    const count = allText.trim() === "" ? 0 : words.length;
-
-    //Return number of words
-    document.getElementById("total-words").textContent = count;
-  }
-
-  totalwordcount();
-</script>
 
 <!--Start of the main program-->
 
@@ -194,3 +179,20 @@
     
   </body>
 </html>
+
+
+<script>
+  function totalwordcount() {
+    //Get all text in BODY tag
+    const allText = document.body.innerText;
+
+    //Removing spaces and count the words
+    const words = allText.trim().split(/\s+/);
+    const count = allText.trim() === "" ? 0 : words.length;
+
+    //Return number of words
+    document.getElementById("total-words").textContent = count;
+  }
+
+  totalwordcount();
+</script>
