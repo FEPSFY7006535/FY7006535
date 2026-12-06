@@ -156,25 +156,9 @@
     <li>When employed as a turbomachinery working medium, it <strong>prevents gas&ndash;liquid separation</strong>, thus <strong>safeguarding</strong> the turbine equipment from <strong>potential damage</strong>.</li>
     <li>As a heat transfer medium, it <strong>prevents phase transitions</strong>, eliminates the extended phase-change heat transfer process, and effectively <strong>mitigates safety problems.</strong><br /> <a href="https://link.springer.com/article/10.1007/s11630-020-1282-6" target="_blank" rel="noopener"><sup>[7]</sup></a></li>
     </ol>
-
-    <script>
-      function totalwordcount() {
-        //Get all text in BODY tag
-        const allText = document.body.innerText;
-    
-        //Removing spaces and count the words
-        const words = allText.trim().split(/\s+/);
-        const count = allText.trim() === "" ? 0 : words.length;
-    
-        //Return number of words
-        document.getElementById("total-words").textContent = count;
-      }
-    
-      totalwordcount();
-    </script>
-
-    
     <hr />
+
+    <footer class="no-count">
     <h3 style="text-align: center;">[ Appendix: ]</h3>
     <p style="text-align: center;">&lt;1&gt; Simplified and reinterpreted from countless sources and experience to easily understand the fundamentals</p>
     <p style="text-align: center;">&lt;2&gt; <strong>Enrichment:</strong> radioactive elements that is mined up is a mix of stable and unstable isotopes, in order to become reactor-usable fuel (able to sustain continuous fission), </p>
@@ -191,6 +175,32 @@
     <p>[8] <a href="https://en.wikipedia.org/wiki/Enriched_uranium" target="_blank" rel="noopener">Enriched Uranium - Wikipedia -&nbsp;26 November 2026</a></p>
 
     <hr />
+    </footer>
+
+    <script>
+      function totalwordcount() {
+        // 1. Clone the body so we don't affect the real page
+        const bodyClone = document.body.cloneNode(true);
+    
+        // 2. Remove excluded sections, scripts, and styles from the clone
+        const excluded = bodyClone.querySelectorAll(".no-count, script, style");
+        excluded.forEach(el => el.remove());
+    
+        // 3. Get the remaining text and count words
+        const allText = bodyClone.textContent || "";
+        const words = allText.trim().split(/\s+/);
+        const count = allText.trim() === "" ? 0 : words.length;
+    
+        // 4. Display the final count
+        const target = document.getElementById("total-words");
+        if (target) {
+          target.textContent = count;
+        }
+      }
+    
+      document.addEventListener("DOMContentLoaded", totalwordcount);
+    </script>
+
 
     <p>Total word count: <strong id="total-words">0</strong></p>
     
